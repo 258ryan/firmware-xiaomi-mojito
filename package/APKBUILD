@@ -23,4 +23,6 @@ package() {
 	cp -a "$builddir"/usr "$pkgdir"/
 	chmod -R u=rwX,go=rX "$pkgdir"/usr
 }
-sha512sums="SKIP"
+sha512sums="
+1249d4c688f9c088c1a41e1e7091efa9f3cce7e7c74c6041a33e9fafc3b3983e213e9f9a11119294befd44f214bd49015ed5879ac07de8a33c10e7ea6570b366  firmware-xiaomi-mojito-mainline-v2.tar.gz
+"
