@@ -1,0 +1,26 @@
+# Firmware for postmarketOS mainline on the Xiaomi Redmi Note 10 (mojito/sunny), taken only from Xiaomi's official
+# fastboot ROM mojito_global_images_V14.0.9.0.SKGMIXM_20240616.0000.00_12.0_global (images NON-HLOS.bin, BTFM.bin,
+# dspso.bin, vendor_a from super.img) by tools/build-tree.sh, and only what the port loads: modem, ADSP, IPA, GPU
+# zap shader and microcode, modem Wi-Fi firmware, WCN3950 Wi-Fi board data and Bluetooth firmware, carrier configs,
+# and the ADSP sensor PD's libraries and configuration for hexagonrpcd. No per-device data: the sensor registry starts
+# empty and the sensor PD builds it from the configuration.
+pkgname=firmware-xiaomi-mojito-mainline
+pkgver=2
+pkgrel=0
+pkgdesc="Firmware for the Xiaomi Redmi Note 10 (mainline): modem, ADSP, IPA, GPU, Wi-Fi/BT, sensors"
+url="https://github.com/258ryan/mojito-mainline"
+arch="aarch64"
+license="proprietary"
+depends="linux-firmware-ath10k"
+replaces="firmware-xiaomi-mojito"
+options="!check !strip !archcheck !tracedeps textrels pmb:cross-native"
+source="$pkgname-$pkgver.tar.gz"
+
+package() {
+	mkdir -p "$pkgdir"
+	cp -a "$srcdir"/usr "$pkgdir"/
+	chmod -R u=rwX,go=rX "$pkgdir"/usr
+}
+sha512sums="
+4b027276cd79c10eaad253faf6707a2ea3bd12d0b710da9c920f02cfb0cd5cf7d097402ff36de4ba2b53efd9fc3739fbbcafcceb2fa4434fb983de03bf886146  firmware-xiaomi-mojito-mainline-2.tar.gz
+"
