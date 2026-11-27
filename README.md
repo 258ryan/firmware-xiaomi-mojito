@@ -1,4 +1,4 @@
-# firmware-xiaomi-mojito-mainline (public candidate)
+# firmware-xiaomi-mojito
 
 Firmware for the postmarketOS mainline port of the Xiaomi Redmi Note 10 (mojito / sunny), built **only from Xiaomi's
 official fastboot ROM** `mojito_global_images_V14.0.9.0.SKGMIXM_20240616.0000.00_12.0_global`, and only the files the
@@ -20,11 +20,21 @@ port loads. Nothing in it comes from a particular phone: no EFS/modem NV data, n
 Left out on purpose: TrustZone applications and DRM (widevine, payment, fingerprint, HDCP, ...), the CDSP, video, camera
 and other chips' files.
 
-## Rebuild
+## Use
+
+`package/APKBUILD` builds the postmarketOS package `firmware-xiaomi-mojito-mainline` from a tagged snapshot of this repository
+(the tree under `usr/`). The device package and kernel are in
+[mojito-device](https://github.com/258ryan/mojito-device) and [mojito-mainline](https://github.com/258ryan/mojito-mainline);
+the build steps are in mojito-mainline's README.
+
+## Rebuild the tree from the ROM
 
 ```
 tools/build-tree.sh <dir with NON-HLOS.bin BTFM.bin dspso.bin vendor_a.img> tree/
-tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=2024-06-16 -czf package/firmware-xiaomi-mojito-mainline-2.tar.gz -C tree usr
+rm -rf usr && cp -a tree/usr .
 ```
 `vendor_a.img` comes from the ROM's `super.img` (`simg2img super.img super.raw; lpunpack -p vendor_a super.raw .`).
-Needs mtools and e2fsprogs, no root. `package/APKBUILD` packages the tarball.
+Needs mtools and e2fsprogs, no root.
+
+These are Xiaomi's/Qualcomm's proprietary firmware files, redistributed unmodified from the official ROM for use on this
+phone only, as postmarketOS firmware packages for other devices do.

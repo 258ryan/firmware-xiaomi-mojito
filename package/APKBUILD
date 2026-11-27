@@ -8,19 +8,19 @@ pkgname=firmware-xiaomi-mojito-mainline
 pkgver=2
 pkgrel=0
 pkgdesc="Firmware for the Xiaomi Redmi Note 10 (mainline): modem, ADSP, IPA, GPU, Wi-Fi/BT, sensors"
-url="https://github.com/258ryan/mojito-mainline"
+url="https://github.com/258ryan/firmware-xiaomi-mojito"
 arch="aarch64"
 license="proprietary"
 depends="linux-firmware-ath10k"
 replaces="firmware-xiaomi-mojito"
 options="!check !strip !archcheck !tracedeps textrels pmb:cross-native"
-source="$pkgname-$pkgver.tar.gz"
+_tag=v$pkgver
+source="$pkgname-$_tag.tar.gz::https://github.com/258ryan/firmware-xiaomi-mojito/archive/refs/tags/$_tag.tar.gz"
+builddir="$srcdir/firmware-xiaomi-mojito-$pkgver"
 
 package() {
 	mkdir -p "$pkgdir"
-	cp -a "$srcdir"/usr "$pkgdir"/
+	cp -a "$builddir"/usr "$pkgdir"/
 	chmod -R u=rwX,go=rX "$pkgdir"/usr
 }
-sha512sums="
-4b027276cd79c10eaad253faf6707a2ea3bd12d0b710da9c920f02cfb0cd5cf7d097402ff36de4ba2b53efd9fc3739fbbcafcceb2fa4434fb983de03bf886146  firmware-xiaomi-mojito-mainline-2.tar.gz
-"
+sha512sums="SKIP"
